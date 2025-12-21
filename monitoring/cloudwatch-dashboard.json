@@ -1,0 +1,240 @@
+{
+    "start": "-PT3H",
+    "periodOverride": "auto",
+    "widgets": [
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/Lambda",
+                        "Invocations",
+                        {
+                            "stat": "Sum"
+                        }
+                    ],
+                    [
+                        ".",
+                        "Errors",
+                        {
+                            "stat": "Sum",
+                            "color": "#d62728"
+                        }
+                    ],
+                    [
+                        ".",
+                        "Throttles",
+                        {
+                            "stat": "Sum",
+                            "color": "#ff7f0e"
+                        }
+                    ],
+                    [
+                        ".",
+                        "ConcurrentExecutions",
+                        {
+                            "stat": "Maximum"
+                        }
+                    ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "Lambda Function Metrics",
+                "period": 300,
+                "yAxis": {
+                    "left": {
+                        "min": 0
+                    }
+                }
+            }
+        },
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/Lambda",
+                        "Duration",
+                        {
+                            "stat": "Average"
+                        }
+                    ],
+                    [
+                        "...",
+                        {
+                            "stat": "p99"
+                        }
+                    ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "Lambda Duration (ms)",
+                "period": 300,
+                "yAxis": {
+                    "left": {
+                        "min": 0
+                    }
+                }
+            }
+        },
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/ApiGateway",
+                        "Count",
+                        {
+                            "stat": "Sum"
+                        }
+                    ],
+                    [
+                        ".",
+                        "4XXError",
+                        {
+                            "stat": "Sum",
+                            "color": "#ff7f0e"
+                        }
+                    ],
+                    [
+                        ".",
+                        "5XXError",
+                        {
+                            "stat": "Sum",
+                            "color": "#d62728"
+                        }
+                    ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "API Gateway Requests",
+                "period": 300
+            }
+        },
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/ApiGateway",
+                        "Latency",
+                        {
+                            "stat": "Average"
+                        }
+                    ],
+                    [
+                        "...",
+                        {
+                            "stat": "p99"
+                        }
+                    ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "API Gateway Latency (ms)",
+                "period": 300
+            }
+        },
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/DynamoDB",
+                        "ConsumedReadCapacityUnits",
+                        {
+                            "stat": "Sum"
+                        }
+                    ],
+                    [
+                        ".",
+                        "ConsumedWriteCapacityUnits",
+                        {
+                            "stat": "Sum"
+                        }
+                    ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "DynamoDB Capacity Units",
+                "period": 300
+            }
+        },
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        "AWS/DynamoDB",
+                        "UserErrors",
+                        {
+                            "stat": "Sum"
+                        }
+                    ],
+                    [
+                        ".",
+                        "SystemErrors",
+                        {
+                            "stat": "Sum"
+                        }
+                    ]
+                ],
+                "view": "timeSeries",
+                "stacked": false,
+                "region": "us-east-1",
+                "title": "DynamoDB Errors",
+                "period": 300
+            }
+        },
+        {
+            "type": "log",
+            "properties": {
+                "query": "SOURCE '/aws/lambda/production-serverless-api'\n| fields @timestamp, @message\n| filter @message like /ERROR/\n| sort @timestamp desc\n| limit 20",
+                "region": "us-east-1",
+                "title": "Recent Lambda Errors",
+                "stacked": false
+            }
+        },
+        {
+            "type": "metric",
+            "properties": {
+                "metrics": [
+                    [
+                        {
+                            "expression": "m1/m2*100",
+                            "label": "Success Rate %",
+                            "id": "e1"
+                        }
+                    ],
+                    [
+                        "AWS/Lambda",
+                        "Invocations",
+                        {
+                            "stat": "Sum",
+                            "id": "m1",
+                            "visible": false
+                        }
+                    ],
+                    [
+                        ".",
+                        "Errors",
+                        {
+                            "stat": "Sum",
+                            "id": "m2",
+                            "visible": false
+                        }
+                    ]
+                ],
+                "view": "singleValue",
+                "region": "us-east-1",
+                "title": "Success Rate",
+                "period": 3600
+            }
+        }
+    ]
+}
